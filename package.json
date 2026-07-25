@@ -1,0 +1,15 @@
+{
+  "name": "shop-pos",
+  "displayName": "Shop POS",
+  "version": "1.0.0",
+  "description": "Offline shop POS and stock management app",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}

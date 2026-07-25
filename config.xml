@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.fioe.possystem" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Shop POS</name>
+    <description>Offline shop POS and stock management system.</description>
+    <author email="dev@example.com" href="http://example.com">FIOE</author>
+    <content src="index.html" />
+
+    <preference name="android-minSdkVersion" value="19" />
+    <preference name="android-targetSdkVersion" value="22" />
+    <!-- cordova-android 8.x is the newest engine that still supports API 19 (Android 4.4) -->
+    <engine name="android" spec="^8.1.0" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="Fullscreen" value="false" />
+    <preference name="webviewbounce" value="false" />
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="AndroidPersistentFileLocation" value="Internal" />
+
+    <!-- Permissions needed pre-Android 6.0 (auto-granted at install) -->
+    <platform name="android">
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+            <uses-permission android:name="android.permission.BLUETOOTH" />
+            <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+        </config-file>
+        <allow-intent href="market:*" />
+    </platform>
+
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <access origin="*" />
+
+    <!-- File system access -->
+    <plugin name="cordova-plugin-file" spec="^7.0.0" />
+    <!-- Bluetooth serial for ESC/POS thermal printer -->
+    <plugin name="cordova-plugin-bluetooth-serial" spec="^0.5.5" />
+    <!-- Dialogs (confirm delete etc. - nicer native look, optional) -->
+    <plugin name="cordova-plugin-dialogs" spec="^2.0.2" />
+</widget>

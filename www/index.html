@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width">
+    <title>Shop POS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top bar -->
+    <div id="topbar">
+        <button id="btnBack" class="topbtn" onclick="UI.goHome()" style="display:none;">&#8592; Back</button>
+        <span id="pageTitle">Shop POS</span>
+    </div>
+
+    <!-- ============ HOME PAGE ============ -->
+    <div id="page-home" class="page">
+        <button class="mainBtn" onclick="UI.showPage('cashier')">Cashier</button>
+        <button class="mainBtn" onclick="UI.showPage('items')">Add or Remove Items</button>
+        <button class="mainBtn" onclick="UI.showPage('accounts')">Accounts</button>
+        <button class="mainBtn" onclick="UI.showPage('settings')">Settings</button>
+        <div id="statusLine"></div>
+    </div>
+
+    <!-- ============ CASHIER PAGE ============ -->
+    <div id="page-cashier" class="page" style="display:none;">
+        <div id="billList"></div>
+        <div id="billTotalRow">Total: <span id="billTotal">0.00</span></div>
+
+        <div class="entryRow">
+            <input type="text" id="itemInput" placeholder="Item code / name" autocomplete="off">
+        </div>
+        <div class="entryRow">
+            <input type="number" id="qtyInput" placeholder="Quantity" autocomplete="off">
+        </div>
+        <div id="itemSuggest" class="suggestBox"></div>
+
+        <button id="btnSavePrint" class="actionBtn" onclick="Cashier.saveAndPrint()">Save &amp; Print</button>
+        <button class="actionBtn secondary" onclick="Cashier.clearBill()">Clear Bill</button>
+    </div>
+
+    <!-- ============ ITEMS PAGE ============ -->
+    <div id="page-items" class="page" style="display:none;">
+        <div id="itemsList"></div>
+        <button class="actionBtn" onclick="ItemsPage.openAddModal()">Add New Item</button>
+    </div>
+
+    <!-- ============ ACCOUNTS PAGE ============ -->
+    <div id="page-accounts" class="page" style="display:none;">
+        <div class="rangeBtnRow">
+            <button class="rangeBtn" onclick="Accounts.show('today')">Today</button>
+            <button class="rangeBtn" onclick="Accounts.show('week')">Week</button>
+            <button class="rangeBtn" onclick="Accounts.show('month')">Month</button>
+            <button class="rangeBtn" onclick="Accounts.show('other')">Other</button>
+        </div>
+        <div id="customRangeRow" style="display:none;">
+            <label>From: <input type="date" id="dateFrom"></label>
+            <label>To: <input type="date" id="dateTo"></label>
+            <button class="actionBtn" onclick="Accounts.showCustom()">Show</button>
+        </div>
+        <div id="accountsResult"></div>
+    </div>
+
+    <!-- ============ SETTINGS PAGE ============ -->
+    <div id="page-settings" class="page" style="display:none;">
+        <div class="settingsRow">
+            <span>Shop Name: <b id="setShopName">-</b></span>
+            <button class="editBtn" onclick="SettingsPage.editField('shopName','Shop Name')">Edit</button>
+        </div>
+        <div class="settingsRow">
+            <span>Phone: <b id="setShopPhone">-</b></span>
+            <button class="editBtn" onclick="SettingsPage.editField('shopPhone','Phone Number')">Edit</button>
+        </div>
+        <div class="settingsRow">
+            <span>Address: <b id="setShopAddress">-</b></span>
+            <button class="editBtn" onclick="SettingsPage.editField('shopAddress','Address')">Edit</button>
+        </div>
+        <hr>
+        <div class="settingsRow">
+            <span>Printer: <b id="setPrinterName">Not selected</b></span>
+            <button class="editBtn" onclick="SettingsPage.selectPrinter()">Select</button>
+        </div>
+        <hr>
+        <div class="settingsRow">
+            <span>Storage status</span>
+        </div>
+        <div id="storageStatus"></div>
+    </div>
+
+    <!-- ============ GENERIC MODAL ============ -->
+    <div id="modalOverlay" class="modalOverlay" style="display:none;">
+        <div class="modalBox">
+            <div id="modalTitle" class="modalTitle">Title</div>
+            <div id="modalBody"></div>
+            <div class="modalBtnRow">
+                <button class="actionBtn secondary" onclick="Modal.cancel()">Cancel</button>
+                <button class="actionBtn" onclick="Modal.confirm()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loadingOverlay" class="loadingOverlay" style="display:none;">Working...</div>
+
+    <script src="cordova.js"></script>
+    <script src="js/lib/shim.min.js"></script>
+    <script src="js/lib/xlsx.full.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/excel.js"></script>
+    <script src="js/printer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cashier.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/accounts.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
