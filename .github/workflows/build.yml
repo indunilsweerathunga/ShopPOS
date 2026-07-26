@@ -37,8 +37,8 @@ jobs:
       - name: Install Cordova CLI
         run: npm install -g cordova
 
-      - name: Add Android platform (pinned to 8.1.1 for API 19 support)
-        run: cordova platform add android@8.1.1
+      - name: Add Android platform (pinned to 8.1.0 for API 19 support)
+        run: cordova platform add android@8.1.0
 
       - name: Add required plugins
         run: |
