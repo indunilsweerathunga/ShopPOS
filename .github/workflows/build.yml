@@ -51,11 +51,22 @@ jobs:
       - name: Add Android platform (pinned to 8.1.0 for API 19 support)
         run: cordova platform add android@8.1.0
 
+      # cordova-android 8.1.0's default CordovaLib/build.gradle references the
+      # gradle-bintray-plugin, which lived on JCenter. JCenter has been
+      # permanently shut down, so that dependency can never be fetched again.
+      # It's only used for publishing cordova-android as a library (not needed
+      # to build our app), so we strip it out here.
+      - name: Patch CordovaLib build.gradle (remove defunct JCenter/Bintray references)
+        run: |
+          echo "ZXh0IHsKICAgIGFwcGx5IGZyb206ICdjb3Jkb3ZhLmdyYWRsZScKICAgIGNkdkNvbXBpbGVTZGtWZXJzaW9uID0gcHJpdmF0ZUhlbHBlcnMuZ2V0UHJvamVjdFRhcmdldCgpCiAgICBjZHZCdWlsZFRvb2xzVmVyc2lvbiA9IHByaXZhdGVIZWxwZXJzLmZpbmRMYXRlc3RJbnN0YWxsZWRCdWlsZFRvb2xzKCkKfQoKYnVpbGRzY3JpcHQgewogICAgcmVwb3NpdG9yaWVzIHsKICAgICAgICBnb29nbGUoKQogICAgICAgIG1hdmVuQ2VudHJhbCgpCiAgICB9CiAgICBkZXBlbmRlbmNpZXMgewogICAgICAgIGNsYXNzcGF0aCAnY29tLmFuZHJvaWQudG9vbHMuYnVpbGQ6Z3JhZGxlOjMuMy4wJwogICAgfQp9CgphbGxwcm9qZWN0cyB7CiAgICByZXBvc2l0b3JpZXMgewogICAgICAgIGdvb2dsZSgpCiAgICAgICAgbWF2ZW5DZW50cmFsKCkKICAgIH0KfQoKYXBwbHkgcGx1Z2luOiAnY29tLmFuZHJvaWQubGlicmFyeScKCmdyb3VwID0gJ29yZy5hcGFjaGUuY29yZG92YScKdmVyc2lvbiA9ICc4LjEuMCcKCmFuZHJvaWQgewogICAgY29tcGlsZVNka1ZlcnNpb24gY2R2Q29tcGlsZVNka1ZlcnNpb24KICAgIGJ1aWxkVG9vbHNWZXJzaW9uIGNkdkJ1aWxkVG9vbHNWZXJzaW9uCgogICAgY29tcGlsZU9wdGlvbnMgewogICAgICAgIHNvdXJjZUNvbXBhdGliaWxpdHkgSmF2YVZlcnNpb24uVkVSU0lPTl8xXzgKICAgICAgICB0YXJnZXRDb21wYXRpYmlsaXR5IEphdmFWZXJzaW9uLlZFUlNJT05fMV84CiAgICB9CgogICAgZGVmYXVsdENvbmZpZyB7CiAgICAgICAgbWluU2RrVmVyc2lvbiAxOQogICAgfQoKICAgIHNvdXJjZVNldHMgewogICAgICAgIG1haW4gewogICAgICAgICAgICBtYW5pZmVzdC5zcmNGaWxlICdBbmRyb2lkTWFuaWZlc3QueG1sJwogICAgICAgICAgICBqYXZhLnNyY0RpcnMgPSBbJ3NyYyddCiAgICAgICAgICAgIHJlc291cmNlcy5zcmNEaXJzID0gWydzcmMnXQogICAgICAgICAgICBhaWRsLnNyY0RpcnMgPSBbJ3NyYyddCiAgICAgICAgICAgIHJlbmRlcnNjcmlwdC5zcmNEaXJzID0gWydzcmMnXQogICAgICAgICAgICByZXMuc3JjRGlycyA9IFsncmVzJ10KICAgICAgICAgICAgYXNzZXRzLnNyY0RpcnMgPSBbJ2Fzc2V0cyddCiAgICAgICAgfQogICAgfQoKICAgIHBhY2thZ2luZ09wdGlvbnMgewogICAgICAgIGV4Y2x1ZGUgJ01FVEEtSU5GL0xJQ0VOU0UnCiAgICAgICAgZXhjbHVkZSAnTUVUQS1JTkYvTElDRU5TRS50eHQnCiAgICAgICAgZXhjbHVkZSAnTUVUQS1JTkYvREVQRU5ERU5DSUVTJwogICAgICAgIGV4Y2x1ZGUgJ01FVEEtSU5GL05PVElDRScKICAgIH0KfQo=" | base64 -d > platforms/android/CordovaLib/build.gradle
+          sed -i 's/jcenter()/mavenCentral()/g' platforms/android/build.gradle
+          sed -i 's/jcenter()/mavenCentral()/g' platforms/android/app/build.gradle
+
       - name: Add required plugins
         run: |
-          cordova plugin add cordova-plugin-file
-          cordova plugin add cordova-plugin-bluetooth-serial
-          cordova plugin add cordova-plugin-dialogs
+          cordova plugin add cordova-plugin-file@6.0.2
+          cordova plugin add cordova-plugin-bluetooth-serial@0.4.7
+          cordova plugin add cordova-plugin-dialogs@2.0.2
 
       - name: Build debug APK
         run: cordova build android -- --gradleArg=-PcdvBuildToolsVersion=28.0.3
