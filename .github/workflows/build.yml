@@ -34,6 +34,17 @@ jobs:
         with:
           node-version: '18'
 
+      # cordova-android 8.x bootstraps its own Gradle wrapper by calling
+      # whatever "gradle" is on PATH. The runner's preinstalled Gradle is too
+      # new (needs JDK 17), so install an old, JDK8-compatible Gradle here and
+      # put it first on PATH.
+      - name: Install compatible Gradle (4.10.3)
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-4.10.3-bin.zip -O /tmp/gradle.zip
+          mkdir -p /opt/gradle
+          unzip -q /tmp/gradle.zip -d /opt/gradle
+          echo "/opt/gradle/gradle-4.10.3/bin" >> $GITHUB_PATH
+
       - name: Install Cordova CLI
         run: npm install -g cordova
 
