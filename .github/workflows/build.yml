@@ -12,7 +12,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # cordova-android 8.x requires JDK 8
+      # The Android SDK's sdkmanager tool itself needs JDK 17 to run, so set up
+      # the SDK BEFORE switching to JDK 8 (which cordova-android 8.x needs for
+      # the actual Gradle build later).
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required SDK platforms & build-tools
+        run: |
+          sdkmanager "platforms;android-28" "platforms;android-19" "build-tools;28.0.3"
+
+      # cordova-android 8.x requires JDK 8 for the Gradle build
       - name: Set up JDK 8
         uses: actions/setup-java@v4
         with:
@@ -23,13 +33,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install required SDK platforms & build-tools
-        run: |
-          sdkmanager "platforms;android-28" "platforms;android-19" "build-tools;28.0.3"
 
       - name: Install Cordova CLI
         run: npm install -g cordova
