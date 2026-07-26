@@ -8,7 +8,7 @@
     <preference name="android-minSdkVersion" value="19" />
     <preference name="android-targetSdkVersion" value="22" />
     <!-- cordova-android 8.x is the newest engine that still supports API 19 (Android 4.4) -->
-    <engine name="android" spec="^8.1.0" />
+    <engine name="android" spec="8.1.0" />
     <preference name="Orientation" value="portrait" />
     <preference name="Fullscreen" value="false" />
     <preference name="webviewbounce" value="false" />
@@ -31,7 +31,7 @@
     <access origin="*" />
 
     <!-- File system access -->
-    <plugin name="cordova-plugin-file" spec="^7.0.0" />
+    <plugin name="cordova-plugin-file" spec="6.0.2" />
     <!-- Bluetooth serial for ESC/POS thermal printer -->
     <plugin name="cordova-plugin-bluetooth-serial" spec="^0.4.7" />
     <!-- Dialogs (confirm delete etc. - nicer native look, optional) -->
