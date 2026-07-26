@@ -33,7 +33,7 @@
     <!-- File system access -->
     <plugin name="cordova-plugin-file" spec="^7.0.0" />
     <!-- Bluetooth serial for ESC/POS thermal printer -->
-    <plugin name="cordova-plugin-bluetooth-serial" spec="^0.5.5" />
+    <plugin name="cordova-plugin-bluetooth-serial" spec="^0.4.7" />
     <!-- Dialogs (confirm delete etc. - nicer native look, optional) -->
     <plugin name="cordova-plugin-dialogs" spec="^2.0.2" />
 </widget>
